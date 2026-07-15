@@ -1,31 +1,35 @@
-# Example: Usage
+# Example: Lifecycle Target Environment
 
-This primary usage example is also included in the [README.md](../../README.md) of this module.
+Dieses Beispiel deployt eine Zielumgebung, um die Lifecycle-Kontrolle des Moduls lifecycle-schedule realistisch zu testen.
 
-## Prerequisites
+## Enthaltene Ressourcen
 
-Before you begin, ensure you have the following:
+- Automation Account + Runbook + Policy Set aus dem Modul lifecycle-schedule
+- SQL Managed Instance
+- PostgreSQL Flexible Server
+- MySQL Flexible Server
 
-- [Terraform](https://www.terraform.io/downloads.html) installed on your local machine.
+## Voraussetzungen
 
-## Steps to Deploy
+- Terraform >= 1.9
+- Berechtigungen zum Erstellen von Policy-, RBAC- und Datenbank-Ressourcen in der Zielsubscription
 
-1. **Initialize the Terraform Configuration**
+## Deployment
 
-   Initialize the Terraform configuration to download the necessary providers and modules.
+1. Terraform initialisieren
 
    ```shell
    terraform init
    ```
 
-2. **Apply the Terraform Configuration**
-
-   Apply the configuration to create the resources defined in your Terraform files.
+2. Variablen setzen (mindestens target_subscription_id)
 
    ```shell
-   terraform apply
+   terraform apply -var="target_subscription_id=<SUBSCRIPTION_UUID>"
    ```
 
-## Additional Resources
+## Aufraeumen
 
-- [Terraform Configuration Language](https://www.terraform.io/docs/language/index.html)
+```shell
+terraform destroy -var="target_subscription_id=<SUBSCRIPTION_UUID>"
+```
